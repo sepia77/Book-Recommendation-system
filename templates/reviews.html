@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reviews</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Poppins:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            box-sizing: border-box;
+            padding-top: 70px; /* Add padding for the navbar height */
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            border: none;
+            text-decoration: none;
+            outline: none;
+        }
+
+        form {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+
+        .suggestions {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border: 1px solid #ccc;
+            max-height: 200px;
+            overflow-y: auto;
+            background-color: white;
+            border-radius: 4px;
+            position: absolute;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .suggestions li {
+            padding: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .suggestions li:hover {
+            background-color: #f0f0f0;
+        }
+
+        .suggestions:empty {
+            display: none;
+        }
+
+        .review-card {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 1rem auto;
+  max-width: 800px;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fdfdfd;
+  box-sizing: border-box;
+}
+
+.review-content {
+  flex: 1;
+  padding-right: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.review-content h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.review-content p {
+  margin: 5px 0;
+}
+
+.review-book-image {
+  max-width: 120px;
+  max-height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.review-book-image img {
+  max-width: 100%;
+  max-height: 100%;
+
+}
+
+.name_date {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+
+        .search-section {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .form-review {
+            position: relative;
+        }
+
+        <style>
+            .review-book-image img {
+              max-width: 100px;
+              max-height: 150px;
+              border-radius: 8px;
+            }
+
+
+        /* Ensure navbar stays fixed */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            box-sizing: border-box;
+            z-index: 9999;  /* Keep navbar above all content */
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            padding: 0;
+            margin: 0;
+            flex-wrap: wrap;
+            position: fixed;
+            left: 48%;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #fff;
+            padding: 10px;
+        }
+
+        .navbar button {
+            padding: 7px 12px;
+            border-radius: 5px;
+            border: none;
+            background-color: #fff;
+            color: #000;
+            cursor: pointer;
+        }
+
+        .navbar button:hover {
+            background-color: #f0f0f0;
+        }
+
+
+
+
+  .site-footer {
+    background-color: #000;
+    color: #fff;
+    margin-top:8rem;
+    padding-bottom:3rem;
+
+  }
+
+  .footer-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    flex-wrap: wrap;
+  }
+
+  .footer-section {
+    flex: 1;
+    min-width: 250px;
+    margin: 20px;
+  }
+
+  .footer-left {
+    flex: 1.5;
+    margin-right: 40px;
+  }
+
+  .footer-section h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .footer-section p {
+    color: #ccc;
+    line-height: 1.6;
+  }
+
+  .footer-section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-section ul li a {
+    color: #bbb;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+
+  .footer-section ul li a:hover {
+    color: #fff;
+  }
+
+  .social-icons {
+    text-align: center;
+    margin-top: 20px;
+
+  }
+
+  .social-icons a {
+    color: #bbb;
+    margin: 0 10px;
+    font-size: 1.5rem;
+    color:white;
+    transition: color 0.3s;
+    text-decoration:none;
+  }
+
+  .social-icons a:hover {
+    color: #fff;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    font-size: 14px;
+    color: #aaa;
+  }
+
+  .back-to-top {
+    display: inline-block;
+    margin-top: 10px;
+    color: #bbb;
+    text-decoration: none;
+  }
+
+  .back-to-top:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+
+    </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <ul class="items">
+      <li><a href="/">Home</a></li>
+      <li><a href="/recommend">Recommend</a></li>
+      <li><a href="/dashboard#popular">Popular Books</a></li>
+      <li><a href="/bookmarks">Bookmarks</a></li>
+      <li><a href="/reviews">Reviews</a></li>
+      <li>
+        <a href="{{ url_for('logout') }}">
+          <button>Logout</button>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div style="margin-top:5rem;">
+    <h1>Community Book Reviews</h1>
+
+    {% if user_email %}
+    <!-- Review form -->
+    <div class="form-review">
+      <form method="POST" autocomplete="off">
+        <h2>Write a Review</h2>
+
+        <div style="display: flex; flex-direction: column; margin-bottom: 1.5rem; position: relative; margin-top:1rem;">
+          <label for="bookInput" style="margin-bottom: 0.5rem;">Book Title:</label>
+          <input type="text" id="bookInput" name="book_title" onkeyup="showSuggestions(bookInput, bookSuggestions)" autocomplete="off" required>
+          <ul id="bookSuggestions" class="suggestions"></ul>
+        </div>
+
+        <div style="display: flex; flex-direction: column; margin-bottom: 1.5rem;">
+          <label for="content" style="margin-bottom: 0.5rem;">Your Review:</label>
+          <textarea id="content" name="content" rows="4" required></textarea>
+        </div>
+
+        <button type="submit">Submit Review</button>
+      </form>
+    </div>
+
+    {% else %}
+      <p style="text-align:center;"><em>Login to write a review.</em></p>
+    {% endif %}
+
+    <!-- Search bar -->
+    <form method="GET" class="search-section" autocomplete="off" style="margin-top:5rem;">
+      <label for="searchInput" style="margin-bottom: 0.5rem; margin-top:10rem;">Search Reviews:</label>
+      <input type="text" id="searchInput" name="search" placeholder="Search reviews by book title..." value="{{ request.args.get('search', '') }}">
+      <ul id="searchSuggestions" class="suggestions"></ul>
+      <button type="submit">Search</button>
+    </form>
+      <!-- Review results -->
+      {% for review in reviews %}
+      <div class="review-card" >
+        <div class="review-content">
+          <h3>{{ review.book_title }}</h3>
+          <p>{{ review.content }}</p>
+          <div class="name_date">
+            {% if review.is_bookmarked %}
+              <span class="badge">★ Bookmarked</span>
+            {% endif %}
+            <p><strong>{{ review.user_email }}</strong></p>
+            <small>Posted on {{ review.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+             {% if review.user_email == user_email %}
+              <form method="POST" action="{{ url_for('delete_review', review_id=review.id) }}">
+                <button type="submit" onclick="return confirm('Are you sure you want to delete this review?')">Remove</button>
+              </form>
+            {% endif %}
+
+          </div>
+        </div>
+
+        {% if review.book_image %}
+        <div class="review-book-image">
+          <img src="{{ review.book_image }}" alt="{{ review.book_title }}">
+        </div>
+        {% endif %}
+      </div>
+      {% else %}
+        <p style="text-align:center;">No reviews found.</p>
+      {% endfor %}
+
+  </div>
+
+
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <!-- Quick Links (replacing About) -->
+    <div class="footer-section footer-left">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Recommend</a></li>
+        <li><a href="#">Popular Books</a></li>
+        <li><a href="#">Reviews</a></li>
+      </ul>
+    </div>
+
+    <!-- About (replacing Subscribe) -->
+    <div class="footer-section">
+      <h3>About</h3>
+      <p>Your personalized book buddy – helping you discover your next favorite read!</p>
+    </div>
+  </div>
+
+  <!-- Social Icons -->
+  <div class="social-icons">
+    <a href="#"><i class="ri-facebook-fill"></i></a>
+    <a href="#"><i class="ri-instagram-line"></i></a>
+    <a href="#"><i class="ri-twitter-fill"></i></a>
+  </div>
+
+  <!-- Bottom Text -->
+  <div class="footer-bottom">
+    <a href="#" class="back-to-top">Back to top ↑</a>
+  </div>
+</footer>
+
+
+
+<script>
+  let books = {{ books|tojson }};
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const bookInput = document.getElementById("bookInput");
+    const bookSuggestions = document.getElementById("bookSuggestions");
+
+    const searchInput = document.getElementById("searchInput");
+    const searchSuggestions = document.getElementById("searchSuggestions");
+
+    const form = document.querySelector("form[method='POST']");
+    const validTitles = books.map(b => b.toLowerCase());
+
+    form?.addEventListener("submit", (e) => {
+      const title = bookInput.value.trim().toLowerCase();
+      if (!validTitles.includes(title)) {
+        e.preventDefault();
+        alert("Please select a valid book from the suggestions.");
+        bookInput.focus();
+      }
+    });
+
+    bookInput.addEventListener('input', () => showSuggestions(bookInput, bookSuggestions));
+    bookInput.addEventListener('focus', () => showSuggestions(bookInput, bookSuggestions));
+
+    searchInput.addEventListener('input', () => showSuggestions(searchInput, searchSuggestions));
+    searchInput.addEventListener('focus', () => showSuggestions(searchInput, searchSuggestions));
+
+    document.addEventListener('click', (event) => {
+      if (!bookInput.contains(event.target) && !bookSuggestions.contains(event.target)) {
+        bookSuggestions.innerHTML = '';
+      }
+      if (!searchInput.contains(event.target) && !searchSuggestions.contains(event.target)) {
+        searchSuggestions.innerHTML = '';
+      }
+    });
+
+    window.showSuggestions = function(inputElem, listElem) {
+      const filter = inputElem.value.toLowerCase();
+      listElem.innerHTML = '';
+
+      if (!filter) return;
+
+      const matches = books
+        .filter(book => book.toLowerCase().includes(filter))
+        .slice(0, 8);
+
+      matches.forEach(book => {
+        const li = document.createElement('li');
+        li.textContent = book;
+
+        li.onclick = (e) => {
+          e.preventDefault();
+          inputElem.value = book;
+          listElem.innerHTML = '';
+        };
+
+        listElem.appendChild(li);
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

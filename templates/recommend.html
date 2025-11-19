@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Recommender System</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Poppins:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='recommend.css') }}">
+    <style>
+        .no-books-message {
+            align-items: center;
+            height: 50vh;
+            font-size: 1.3rem;
+            color: #333;
+            text-align: center;
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; box-sizing: border-box;">
+
+   <div class="navbar" style="position: fixed; top: 0; left: 0; width: 100%; height: 70px; background-color: #000; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; box-sizing: border-box;">
+        <ul class="items" style="list-style: none; display: flex; gap: 30px; padding: 0; margin: 0; flex-wrap: wrap; position: fixed; left: 48%;">
+            <li><a href="/" style="text-decoration: none; color: #fff; padding: 10px;">Home</a></li>
+            <li><a href="/recommend" style="text-decoration: none; color: #fff; padding: 10px;">Recommend</a></li>
+            <li><a href="/dashboard#popular" style="text-decoration: none; color: #fff; padding: 10px;">Popular Books</a></li>
+            <li><a href="/bookmarks" style="text-decoration: none; color: #fff; padding: 10px;">Bookmarks</a></li>
+             <li><a href="/reviews" style="text-decoration: none; color: #fff; padding: 10px;">Reviews</a></li>
+            <li>
+            <a href="{{ url_for('logout') }}">
+                <button style="padding: 7px 12px; border-radius: 5px; border: none; background-color: #fff; color: #000; cursor: pointer;">Logout</button>
+            </a>
+        </li>
+    </ul>
+
+</div>
+
+<main>
+    <h1 id="heading">Books Recommender</h1>
+
+    <form action="/recommend_books" method="post" class="search">
+        <input name="user_input" id="bookInput" type="text" placeholder="Enter book title or author" onkeyup="getSuggestions()">
+        <ul id="suggestions-list" style="list-style: none; padding: 0; margin: 0; position: absolute; background: white; border: 1px solid #ccc; width: 250px; display: none; margin-top:5vh;"></ul>
+
+        <input type="submit" value="Search">
+    </form>
+
+    {% if message %}
+        <div class="no-books-message">
+            <p>{{ message }}</p>
+        </div>
+    {% endif %}
+
+    {% if data %}
+
+    {% if searched_book %}
+        <div class="searched-book" style="display: flex; flex-direction: column; align-items: center; margin-top: 30px;">
+            <div class="root-books" style="text-align: center; padding-left:5rem; padding-right:5rem; margin-top:2rem;">
+                <img class="books-print" src="{{ searched_book[2] }}" height="200px" width="145px">
+                <h5>{{ searched_book[0] }}</h5>
+                <p>{{ searched_book[1] }}</p>
+
+                <a href="#" onclick="addBookmarkFromTitle(`{{ searched_book[0] | e }}`); return false;" style="text-decoration:none; color:black;">
+                    <i class="ri-bookmark-fill" style="font-size: 30px; cursor: pointer;"></i>
+                </a>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="books-container">
+        {% for i in data %}
+            <div class="root-books">
+                <img class="books-print" src="{{ i[2] }}" height="200px" width="145px">
+                <h5>{{ i[0] }}</h5>
+                <p>{{ i[1] }}</p>
+
+                <a href="#" onclick="addBookmarkFromTitle(`{{ i[0] | e }}`); return false;"  style="text-decoration:none; color:black;">
+                    <i class="ri-bookmark-fill" style="font-size: 30px; cursor: pointer;"></i>
+                </a>
+            </div>
+
+        {% endfor %}
+    </div>
+    {% endif %}
+</main>
+
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <!-- Quick Links (replacing About) -->
+    <div class="footer-section footer-left">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Recommend</a></li>
+        <li><a href="#">Popular Books</a></li>
+        <li><a href="#">Reviews</a></li>
+      </ul>
+    </div>
+
+    <!-- About (replacing Subscribe) -->
+    <div class="footer-section">
+      <h3>About</h3>
+      <p>Your personalized book buddy – helping you discover your next favorite read!</p>
+    </div>
+  </div>
+
+
+  <div class="social-icons">
+    <a href="#"><i class="ri-facebook-fill"></i></a>
+    <a href="#"><i class="ri-instagram-line"></i></a>
+    <a href="#"><i class="ri-twitter-fill"></i></a>
+  </div>
+
+
+  <div class="footer-bottom">
+    <a href="#" class="back-to-top">Back to top ↑</a>
+  </div>
+</footer>
+
+
+<script>
+    function getSuggestions() {
+    let input = document.getElementById("bookInput").value;
+    let suggestionsList = document.getElementById("suggestions-list");
+
+    if (input.length === 0) {
+        suggestionsList.style.display = "none";
+        return;
+    }
+
+    fetch(`/get_suggestions?query=${input}`)
+        .then(response => response.json())
+        .then(data => {
+            suggestionsList.innerHTML = "";
+            if (data.suggestions.length > 0) {
+                suggestionsList.style.display = "block";
+                data.suggestions.forEach(suggestion => {
+                    let item = document.createElement("li");
+                    item.textContent = suggestion;
+                    item.style.padding = "5px";
+                    item.style.cursor = "pointer";
+
+                    item.onclick = function() {
+                        document.getElementById("bookInput").value = suggestion;
+                        suggestionsList.style.display = "none";
+                    };
+
+                    suggestionsList.appendChild(item);
+                });
+            } else {
+                suggestionsList.style.display = "none";
+            }
+        });
+}
+
+
+      function addBookmarkFromTitle(bookTitle) {
+        fetch('/add_bookmark_by_title', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            credentials: 'include',
+            body: JSON.stringify({ book_title: bookTitle })
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert(data.message);
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
+
+
+</script>
+
+</body>
+</html>

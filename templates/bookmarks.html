@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Bookmarked Books</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Poppins:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+    <style>
+        .container {
+            margin-top: 8%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .removebtn:hover {
+            background-color: #fff;
+        }
+
+
+
+
+    </style>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; box-sizing: border-box;">
+    <div class="navbar" style="position: fixed; top: 0; left: 0; width: 100%; height: 70px; background-color: #000; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; box-sizing: border-box;">
+        <ul class="items" style="list-style: none; display: flex; gap: 30px; padding: 0; margin: 0; flex-wrap: wrap; position: fixed; left: 48%;">
+            <li><a href="/" style="text-decoration: none; color: #fff; padding: 10px;">Home</a></li>
+            <li><a href="/recommend" style="text-decoration: none; color: #fff; padding: 10px;">Recommend</a></li>
+            <li><a href="/dashboard#popular" style="text-decoration: none; color: #fff; padding: 10px;">Popular Books</a></li>
+            <li><a href="/bookmarks" style="text-decoration: none; color: #fff; padding: 10px;">Bookmarks</a></li>
+             <li><a href="/reviews" style="text-decoration: none; color: #fff; padding: 10px;">Reviews</a></li>
+            <li>
+                <a href="{{ url_for('logout') }}">
+                    <button style="padding: 7px 12px; border-radius: 5px; border: none; background-color: #fff; color: #000; cursor: pointer;">Logout</button>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1>Your Bookmarked Books</h1>
+        <div class="books-container">
+            {% for book in books %}
+                <div class="root-books" data-title="{{ book.title | e }}">
+                    <img src="{{ book.image }}" height="200px" width="145px">
+                    <h5>{{ book.title }}</h5>
+                    <p>{{ book.author }}</p>
+                    <button onclick="removeBookmark('{{ book.title | e }}')"
+                            class="removebtn"
+                            style="padding: 8px 12px; margin-top: 10px; color: black; border: 1px solid black; cursor: pointer; border-radius: 5px; font-size: 15px; font-family: 'Montserrat', sans-serif;">
+                        Remove
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+
+
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <!-- Quick Links (replacing About) -->
+    <div class="footer-section footer-left">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Recommend</a></li>
+        <li><a href="#">Popular Books</a></li>
+        <li><a href="#">Reviews</a></li>
+      </ul>
+    </div>
+
+    <!-- About (replacing Subscribe) -->
+    <div class="footer-section">
+      <h3>About</h3>
+      <p>Your personalized book buddy – helping you discover your next favorite read!</p>
+    </div>
+  </div>
+
+  <!-- Social Icons -->
+  <div class="social-icons">
+    <a href="#"><i class="ri-facebook-fill"></i></a>
+    <a href="#"><i class="ri-instagram-line"></i></a>
+    <a href="#"><i class="ri-twitter-fill"></i></a>
+  </div>
+
+  <!-- Bottom Text -->
+  <div class="footer-bottom">
+    <a href="#" class="back-to-top">Back to top ↑</a>
+  </div>
+</footer>
+
+
+
+   <script>
+ function removeBookmark(title) {
+     console.log('Attempting to remove book:', title);  // Log the title being sent
+
+     fetch('/remove_bookmark', {
+         method: 'POST',
+         headers: {
+             'Content-Type': 'application/json'
+         },
+         body: JSON.stringify({ book_title: title })
+     })
+     .then(res => res.json())
+     .then(data => {
+         console.log('Response from server:', data);  // Log the response
+
+         if (data.success) {
+             // Remove the book div from the DOM
+             const bookDiv = document.querySelector(`[data-title="${title}"]`);
+             if (bookDiv) {
+                 bookDiv.remove();
+             }
+         } else {
+             alert(data.message || "Failed to remove bookmark.");
+         }
+     })
+     .catch(error => {
+         console.error('Error:', error);  // Log any errors
+     });
+ }
+</script>
+
+</body>
+</html>

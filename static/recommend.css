@@ -1,0 +1,182 @@
+#heading {
+    margin-top: 20vh;
+    font-size: 50px;
+    font-weight: 700;
+    text-align: center;
+}
+
+form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+form input[type="text"] {
+    padding: 10px;
+    font-size: 16px;
+    width: 300px;
+}
+
+form input[type="submit"] {
+    padding: 10px 15px;
+    background-color: #000;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+}
+
+.books-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 5vh;
+    padding-left: 5vh;
+}
+
+.root-books {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.books-print {
+    height: 200px;
+    width: 145px;
+    object-fit: cover;
+}
+
+.root-books p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+h5 {
+    font-size: 22px;
+    margin: 5px 0;
+}
+
+.search {
+    margin-bottom: 3vh;
+}
+
+
+
+  /* Apply flex to body to ensure content grows and footer sticks to bottom */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Main content area: it takes the remaining space */
+main {
+    flex: 1; /* Ensure the content area grows to fill available space */
+    margin-bottom:8rem;
+}
+
+/* Footer style */
+.site-footer {
+    background-color: #000;
+    color: #fff;
+    padding: 2rem 0; /* Footer padding */
+    margin-top: auto; /* Ensures the footer sticks to the bottom */
+}
+
+
+  .footer-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    flex-wrap: wrap;
+  }
+
+  .footer-section {
+    flex: 1;
+    min-width: 250px;
+    margin: 20px;
+  }
+
+  .footer-left {
+    flex: 1.5;
+    margin-right: 40px;
+  }
+
+  .footer-section h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .footer-section p {
+    color: #ccc;
+    line-height: 1.6;
+  }
+
+  .footer-section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-section ul li a {
+    color: #bbb;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+
+  .footer-section ul li a:hover {
+    color: #fff;
+  }
+
+  .social-icons {
+    text-align: center;
+    margin-top: 20px;
+
+  }
+
+  .social-icons a {
+    color: #bbb;
+    margin: 0 10px;
+    font-size: 1.5rem;
+    color:white;
+    transition: color 0.3s;
+    text-decoration:none;
+  }
+
+  .social-icons a:hover {
+    color: #fff;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    font-size: 14px;
+    color: #aaa;
+  }
+
+  .back-to-top {
+    display: inline-block;
+    margin-top: 10px;
+    color: #bbb;
+    text-decoration: none;
+  }
+
+  .back-to-top:hover {
+    color: #fff;
+    text-decoration: underline;
+  }

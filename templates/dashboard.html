@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Recommender System</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Poppins:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; box-sizing: border-box;">
+
+<div class="navbar" style="position: fixed; top: 0; left: 0; width: 100%; height: 70px; background-color: #000; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; box-sizing: border-box;">
+    <span style="color: #fff; text-transform: capitalize; font-size: 18px;">
+        {{ username.split('@')[0]  }}
+    </span>
+
+    <ul class="items" style="list-style: none; display: flex; gap: 30px; padding: 0; margin: 0; flex-wrap: wrap;">
+        <li><a href="#" style="text-decoration: none; color: #fff; padding: 10px;">Home</a></li>
+        <li><a href="/recommend" style="text-decoration: none; color: #fff; padding: 10px;">Recommend</a></li>
+        <li><a href="/dashboard#popular" style="text-decoration: none; color: #fff; padding: 10px;">Popular Books</a></li>
+        <li><a href="/bookmarks" style="text-decoration: none; color: #fff; padding: 10px;">Bookmarks</a></li>
+        <li><a href="/reviews" style="text-decoration: none; color: #fff; padding: 10px;">Reviews</a></li>
+        <li>
+            <a href="{{ url_for('logout') }}">
+                <button style="padding: 7px 12px; border-radius: 5px; border: none; background-color: #fff; color: #000; cursor: pointer;">Logout</button>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<div class="container" id="container" style="width: 100%; height: 100vh; display: flex; align-items: center; justify-content: space-between; background-size: cover;">
+    <div class="content" style="width: 700px; padding-left: 10%; font-size: 55px; font-weight: 700;">
+        <p>Book Recommendation System<br>
+        <span style="font-size: 20px; line-height: 1.4; font-weight: 400; display: block; padding-top: 3vh;">Discover Your Next Favorite Read – Personalized Just for You!</span></p>
+        <a href="/recommend">
+            <button style="font-size: 20px; font-weight: 500; padding: 15px; background-color: #000; color: white; border-radius: 8px; border: none; cursor: pointer;"
+            onmouseover="this.style.backgroundColor='#882727'" onmouseout="this.style.backgroundColor='#000'">
+                Get Started
+            </button>
+        </a>
+    </div>
+
+    <div class="pic" style="margin-right: 7%;">
+        <img src="{{ url_for('static', filename='home.png') }}" alt="homepage" height="500px" width="500px">
+    </div>
+</div>
+
+<div id="popular">
+    <h1 id="heading">Top 50 Books</h1>
+    <div class="books-container">
+        {% for i in range(book_name|length) %}
+            <div class="root-books" data-title="{{ book_name[i] }}">
+                <img class="books-print" src="{{ image[i] }}" height="200px" width="145px">
+                <h5>{{ book_name[i] }}</h5>
+                <p>{{ author[i] }}</p>
+                <p class="rating-display">Rating - {{ rating[i] }}</p>
+                <a href="#" onclick="event.stopPropagation(); addBookmark({{i}}); return false;">
+                    <i class="ri-bookmark-fill" style="font-size: 30px; cursor: pointer;"></i>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div id="book-popup" class="popup" style="display: none; position: fixed; top: 0; left: 0;
+    width: 100vw; height: 100vh; background-color: rgba(0,0,0,0.5);
+    justify-content: center; align-items: center; z-index: 1000;">
+    <div class="popup-content" style="background: white; padding: 20px; border-radius: 8px; width: 60%; max-width: 600px; text-align: center; position: relative;">
+        <button class="popup-close" onclick="closePopup()" style="position: absolute; top: 10px; right: 15px; border: none; background: none; font-size: 18px; cursor: pointer;">X</button>
+        <img id="popup-book-image" src="" alt="Book Image" style="width: 150px; height: auto; margin-bottom: 15px;">
+        <h2 id="popup-book-title"></h2>
+        <label for="user-rating">★ Your Rating (0 - 10):</label>
+        <input type="number" id="user-rating" name="user-rating" min="0" max="10" step="0.1" style="margin: 10px 0; padding: 5px; width: 100px;">
+        <button onclick="submitRating()" style="padding: 10px 15px; background-color: #000; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Submit Rating
+        </button>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-section footer-left">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Recommend</a></li>
+                <li><a href="#">Popular Books</a></li>
+                <li><a href="#">Reviews</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>About</h3>
+            <p>Your personalized book buddy – helping you discover your next favorite read!</p>
+        </div>
+    </div>
+    <div class="social-icons">
+        <a href="#"><i class="ri-facebook-fill"></i></a>
+        <a href="#"><i class="ri-instagram-line"></i></a>
+        <a href="#"><i class="ri-twitter-fill"></i></a>
+    </div>
+    <div class="footer-bottom">
+        <a href="#" class="back-to-top">Back to top ↑</a>
+    </div>
+</footer>
+
+<script>
+    function addBookmark(bookId) {
+        fetch('/add_bookmark', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            credentials: 'include',
+            body: JSON.stringify({ book_id: bookId })
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert(data.message);
+        })
+        .catch(error => console.error("Error:", error));
+    }
+
+    let currentBookTitle = '';
+
+    function showBookDetails(bookTitle) {
+        currentBookTitle = bookTitle;
+        fetch(`/book_summary/${encodeURIComponent(bookTitle)}`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("book-popup").style.display = 'flex';
+                document.getElementById("popup-book-title").innerText = data.title || "Not Found";
+                document.getElementById("popup-book-image").src = data.image || "/static/placeholder.png";
+                document.getElementById("user-rating").value = "";
+            });
+    }
+
+    function updateBooksDisplay(booksData) {
+    const container = document.querySelector('.books-container');
+    container.innerHTML = '';
+
+    booksData.titles.forEach((title, i) => {
+        const bookDiv = document.createElement('div');
+        bookDiv.className = 'root-books';
+        bookDiv.setAttribute('data-title', title);
+
+        bookDiv.innerHTML = `
+            <img class="books-print" src="${booksData.images[i]}" height="200px" width="145px">
+            <h5>${title}</h5>
+            <p>${booksData.authors[i]}</p>
+            <p class="rating-display">Rating - ${booksData.ratings[i]}</p>
+            <a href="#" onclick="event.stopPropagation(); addBookmark(${i}); return false;">
+                <i class="ri-bookmark-fill" style="font-size: 30px; cursor: pointer;"></i>
+            </a>
+        `;
+
+        bookDiv.addEventListener('click', () => showBookDetails(title));
+        container.appendChild(bookDiv);
+    });
+}
+
+
+
+    function closePopup() {
+        document.getElementById("book-popup").style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const popup = document.getElementById("book-popup");
+
+        popup.addEventListener('click', function (event) {
+            if (event.target === popup) {
+                closePopup();
+            }
+        });
+
+        document.querySelectorAll('.root-books').forEach(function (el) {
+            el.addEventListener('click', function () {
+                const title = el.dataset.title;
+                showBookDetails(title);
+            });
+        });
+    });
+
+
+
+    function submitRating() {
+    const rating = parseFloat(document.getElementById("user-rating").value);
+    const title = document.getElementById("popup-book-title").innerText;
+
+    if (isNaN(rating) || rating < 0 || rating > 10) {
+        alert("Please enter a rating between 0 and 10");
+        return;
+    }
+
+    fetch('/submit_rating', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        credentials: 'include',
+        body: JSON.stringify({ title, rating })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            updateBooksDisplay(data.books_data);
+            alert(`You rated "${title}" with ${rating} stars!`);
+            closePopup();
+        } else {
+            alert("Error: " + (data.error || "Failed to submit rating"));
+        }
+    })
+    .catch(error => {
+        console.error(error);
+        alert("Something went wrong while submitting your rating");
+    });
+}
+
+</script>
+
+</body>
+</html>
